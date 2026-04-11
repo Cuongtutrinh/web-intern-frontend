@@ -1,0 +1,224 @@
+:root {
+            --primary: #716b46;
+            --secondary: #667eea;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+        }
+        body {
+            background: #f7f8fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Modern Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .navbar-brand i {
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #4b5563 !important;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        .nav-link.active {
+            color: var(--primary) !important;
+        }
+        .btn-logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+            color: white;
+        }
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .page-header h2 {
+            font-weight: 700;
+            margin: 0;
+        }
+        .page-header p {
+            opacity: 0.9;
+            margin: 8px 0 0 0;
+        }
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .form-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f3f4f6;
+        }
+        .form-card h3 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        .form-control, .form-control select {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+        }
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+            color: white;
+        }
+        .btn-secondary {
+            background: #6b7280;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: #4b5563;
+            transform: translateY(-2px);
+        }
+        /* Product Table */
+        .table-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+        }
+        .table-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f3f4f6;
+        }
+        .table-card h3 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        .table {
+            margin: 0;
+        }
+        .table thead th {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            color: var(--dark);
+            font-weight: 700;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .table tbody tr:hover {
+            background: #f9fafb;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .btn-warning.btn-sm {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            border: none;
+            color: white;
+        }
+        .btn-warning.btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+            color: white;
+        }
+        .btn-danger.btn-sm {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            border: none;
+        }
+        .btn-danger.btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+        }
+        .badge {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .price-tag {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--success);
+        }

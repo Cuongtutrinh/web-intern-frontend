@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopApp</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <link rel="stylesheet" href="../assets/css/style-products.css">
+    <link rel="stylesheet" href="../assets/css/notification-bell.css">
+    <link rel="stylesheet" href="../assets/css/cart.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-shopping-bag"></i> ShopApp
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">
+                            <i class="fas fa-home"></i> Trang chủ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-orders.html">
+                            <i class="fas fa-shopping-bag"></i> Đơn hàng của tôi
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-menu" style="display:none;">
+                        <a class="nav-link" href="admin-danhmuc.html">
+                            <i class="fas fa-tags"></i> Quản lý danh mục
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-products-menu" style="display:none;">
+                        <a class="nav-link" href="admin-products.html">
+                            <i class="fas fa-boxes"></i> Quản lý sản phẩm
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <!-- Cart Icon -->
+                    <li class="nav-item" id="cart-menu" style="display:none;">
+                        <a class="nav-link cart-icon" href="#" onclick="cart.openCart(); return false;">
+                            <i class="fas fa-shopping-cart" style="font-size: 20px;"></i>
+                            <span class="cart-badge" style="display:none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="login-menu">
+                        <a class="nav-link" href="login.html">
+                            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                        </a>
+                    </li>
+                    <li class="nav-item" id="logout-menu" style="display:none;">
+                        <a class="nav-link btn-out" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-shopping-cart"></i> Sản phẩm của chúng tôi</h1>
+            <p></p>
+            <h6>Khám phá những sản phẩm mới và thú vị</h6>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <div class="container">
+            <div class="search-wrapper">
+                <form class="search-form" id="search-form">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="search-input"
+                        placeholder="Tìm kiếm sản phẩm..." 
+                        autocomplete="off"
+                    />
+                    <button type="button" class="clear-search" id="clear-search" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                </form>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="filter-section">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <label for="category-filter">
+                        <i class="fas fa-filter"></i> Tìm kiếm theo danh mục
+                    </label>
+                    <select id="category-filter" class="form-control">
+                        <option value="">Đang tải...</option>
+                    </select>
+                </div>
+                <div class="col-md-8 text-right mt-3 mt-md-0">
+                    <span class="text-muted" id="product-count"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" id="product-list">
+            <div class="col-12">
+                <div class="loading-state">
+                    <i class="fas fa-spinner spinner"></i>
+                    <p>Đang tải sản phẩm...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="../assets/js/notification.js"></script>
+    <script src="../assets/js/confirm-dialog.js"></script> 
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/products.js"></script>
+    <script src="../assets/js/notification-bell.js"></script>
+    <script src="../assets/js/chat-loader.js"></script>
+    <script>
+    // Load footer
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer-placeholder').innerHTML = html;
+                if (typeof adjustFooterLinks === 'function') {
+                    adjustFooterLinks();
+                }
+            });
+    </script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        function getUserRole() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    return payload.scope || 'USER';
+                } catch (error) {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        function updateNavbar() {
+            const token = localStorage.getItem('token');
+            const role = getUserRole();
+
+            if (token && role) {
+                document.getElementById('login-menu').style.display = 'none';
+                document.getElementById('logout-menu').style.display = 'block';
+                document.getElementById('cart-menu').style.display = 'block';
+
+                if (role === 'ADMIN') {
+                    const adminMenu = document.getElementById('admin-menu');
+                    const adminProductsMenu = document.getElementById('admin-products-menu');
+                    if (adminMenu) adminMenu.style.display = 'block';
+                    if (adminProductsMenu) adminProductsMenu.style.display = 'block';
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            notify.success('Đăng xuất thành công', 1000);
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000)
+        }
+
+        updateNavbar();
+    </script>
+    <script>
+    // Sticky scroll effect
+    let lastScrollTop = 0;
+    
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        const searchContainer = document.querySelector('.search-container');
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Add shadow when scrolled
+        if (scrollTop > 20) {
+            navbar.classList.add('scrolled');
+            searchContainer.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+            searchContainer.classList.remove('scrolled');
+        }
+        
+        lastScrollTop = scrollTop;
+    });
+</script>
+</body>
+</html>

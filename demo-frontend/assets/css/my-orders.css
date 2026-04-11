@@ -1,0 +1,110 @@
+.order-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .order-header {
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .order-item {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .log-out {
+            color: rgb(123, 117, 117);
+            font-size: 17px;
+            font-weight: 500;
+            background-color: rgba(31, 27, 26, 0);
+            margin-top: 5px;
+        }
+        .status-PENDING { background: #fff3cd; color: #856404; }
+        .status-CONFIRMED { background: #cfe2ff; color: #084298; }
+        .status-PREPARING { background: #d1ecf1; color: #0c5460; }
+        .status-SHIPPING { background: #e7f3ff; color: #004085; }
+        .status-DELIVERED { background: #d1e7dd; color: #0f5132; }
+        .status-CANCELLED { background: #f8d7da; color: #721c24; }
+        
+        .payment-PENDING { background: #ffc107; }
+        .payment-PAID { background: #28a745; }
+        
+        .navbar-class {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        /* Review Modal Styles */
+        .rating-stars {
+            display: inline-flex;
+            gap: 8px;
+        }
+
+        .rating-star {
+            transition: all 0.2s;
+        }
+
+        .rating-star:hover {
+            transform: scale(1.2);
+        }
+
+        #reviewComment {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        #reviewComment:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .modal-content {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Highlight search results */
+        mark {
+            background-color: #fef08a;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Modal close button fix for Bootstrap 4 */
+        .modal-header .close {
+            padding: 0;
+            background-color: transparent;
+            border: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #fff;
+            opacity: .8;
+        }
+
+        .modal-header .close:hover {
+            opacity: 1;
+        }

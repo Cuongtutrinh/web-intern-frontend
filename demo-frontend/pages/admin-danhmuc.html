@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - ShopApp Admin</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style-admin-danhmuc.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-shopping-bag"></i> ShopApp
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-dashboard.html">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-products.html">
+                            <i class="fas fa-boxes"></i> Sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-ordermanagement.html">
+                            <i class="fas fa-poll"></i> Đơn hàng
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-chat.html">
+                            <i class="fas fa-comment"></i> Tin nhắn
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h2 id="form-title"><i class="fas fa-folder-plus"></i> Thêm danh mục mới</h2>
+            <p></p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" id="categoryTabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="active-tab" data-toggle="tab" href="#active" role="tab">
+                    <i class="fas fa-check-circle"></i> Những danh mục đang hoạt động
+                </a>
+            </li>
+            <li class="nav-item" style="display: none;">
+                <a class="nav-link" id="trash-tab" data-toggle="tab" href="#trash" role="tab">
+                    <i class="fas fa-trash"></i> Thùng rác
+                </a>
+            </li>
+        </ul>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h3><i class="fas fa-edit"></i> Thông tin danh mục</h3>
+            <form id="add-category-form">
+                <div class="form-group">
+                    <label class="form-label" for="categoryName">
+                        <i class="fas fa-tag"></i> Tên danh mục *
+                    </label>
+                    <input type="text" class="form-control" id="categoryName" placeholder="Nhập tên danh mục" required>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary" id="submit-button">
+                        <i class="fas fa-plus mr-2"></i> Thêm danh mục
+                    </button>
+                    <button type="button" class="btn btn-secondary ml-2" id="cancel-button" style="display:none;">
+                        <i class="fas fa-times mr-2"></i> Hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="categoryTabContent">
+            <!-- Active Categories -->
+            <div class="tab-pane fade show active" id="active" role="tabpanel">
+                <div class="table-card">
+                    <h3><i class="fas fa-list"></i> Tất cả danh mục</h3>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-search"></i> Tìm kiếm danh mục</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <input type="text" 
+                                        id="searchCategoryInput" 
+                                        class="form-control" 
+                                        placeholder="Tìm kiếm theo tên danh mục..."
+                                        autocomplete="off">
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" 
+                                            id="clearSearchCategory" 
+                                            class="btn btn-secondary btn-block"
+                                            style="display: none;">
+                                        <i class="fas fa-times"></i> Xóa
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-muted" id="categorySearchCount"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-hashtag"></i> ID</th>
+                                    <th><i class="fas fa-folder"></i> Tên</th>
+                                    <th><i class="fas fa-calendar"></i> Ngày tạo</th>
+                                    <th><i class="fas fa-info-circle"></i> Trạng thái</th>
+                                    <th><i class="fas fa-cog"></i> Sửa/Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-list">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Đang tải danh mục...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trash -->
+            <div class="tab-pane fade" id="trash" role="tabpanel" style="display: none;">
+                <div class="table-card">
+                    <h3><i class="fas fa-trash-alt"></i> Những danh mục đã xóa</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-hashtag"></i> ID</th>
+                                    <th><i class="fas fa-folder"></i> Tên</th>
+                                    <th><i class="fas fa-calendar"></i> Ngày tạo</th>
+                                    <th><i class="fas fa-calendar-times"></i> Ngày xóa</th>
+                                    <th><i class="fas fa-cog"></i> Khôi phục/Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trash-list">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i> Đang tải danh mục...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="../assets/js/notification.js"></script>
+    <script src="../assets/js/confirm-dialog.js"></script>
+    <script src="../assets/js/admin-danhmuc.js"></script>
+    <script>
+    // Load footer
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer-placeholder').innerHTML = html;
+                // Gọi hàm điều chỉnh link sau khi load footer
+                if (typeof adjustFooterLinks === 'function') {
+                    adjustFooterLinks();
+                }
+            });
+    </script>
+    <script src="../assets/js/footer.js"></script>
+    <script>
+        function logout() {
+            localStorage.clear();
+            notify.success('Đăng xuất thành công', 1000);
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000)
+        }
+    </script>
+</body>
+</html>

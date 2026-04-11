@@ -1,0 +1,44 @@
+.qr-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .qr-image {
+            max-width: 400px;
+            width: 100%;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+        .payment-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        .status-pending {
+            background-color: #ffc107;
+        }
+        .status-paid {
+            background-color: #28a745;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .countdown {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }

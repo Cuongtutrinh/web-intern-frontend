@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopApp - Chào mừng</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/notification-bell.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag"></i> ShopApp
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item" id="product-menu" style="display:none;">
+                        <a class="nav-link" href="pages/products.html">
+                            <i class="fas fa-store"></i> Sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item" id="order-menu" style="display:none;">
+                        <a class="nav-link" href="pages/my-orders.html">
+                            <i class="fas fa-shopping-bag"></i> Đơn hàng của tôi
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-dashboard-menu" style="display:none;">
+                        <a class="nav-link" href="pages/admin-dashboard.html">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-menu" style="display:none;">
+                        <a class="nav-link" href="pages/admin-danhmuc.html">
+                            <i class="fas fa-tags"></i> Quản lý danh mục
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-products-menu" style="display:none;">
+                        <a class="nav-link" href="pages/admin-products.html">
+                            <i class="fas fa-boxes"></i> Quản lý sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-order-menu" style="display:none;">
+                        <a class="nav-link" href="pages/admin-ordermanagement.html">
+                            <i class="fas fa-poll"></i> Quản lý đơn hàng
+                        </a>
+                    </li>
+                    <li class="nav-item" id="admin-chat-menu" style="display:none;">
+                        <a class="nav-link" href="pages/admin-chat.html">
+                            <i class="fas fa-comment"></i> Quản lý tin nhắn
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item" id="guest-menu">
+                        <a class="nav-link btn-login" href="pages/login.html">
+                            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                        </a>
+                    </li>
+                    <li class="nav-item ml-2" id="guest-register">
+                        <a class="nav-link btn-register" href="pages/register.html">
+                            <i class="fas fa-user-plus"></i> Đăng ký
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="user-menu" style="display:none;">
+                        <a class="nav-link dropdown-toggle user-dropdown" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="display-name">Tên người dùng</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right user-dropdown-menu" aria-labelledby="userDropdown">
+                            <div class="dropdown-header">
+                                <i class="fas fa-user"></i> Tài khoản
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="pages/account-info.html">
+                                <i class="fas fa-id-card"></i> Thông tin tài khoản
+                            </a>
+                            <a class="dropdown-item" href="pages/change-password.html">
+                                <i class="fas fa-key"></i> Đổi mật khẩu
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item logout-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h1>Chào mừng bạn tới ShopApp</h1>
+                <p>Giải pháp tất cả trong một cho quản lý sản phẩm và mua sắm</p>
+                <div class="cta-buttons" id="hero-buttons">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="status-card">
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="status-info">
+                            <h5>Trạng thái tài khoản</h5>
+                            <span class="status-value" id="auth-status">Không đăng nhập</span>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+
+        <div class="features-section">
+            <div class="section-title">
+                <h2> Chúng tôi cung cấp</h2>
+                <p>Khám phá những tính năng tuyệt vời và trải nghiệm cho việc mua sắm của bạn</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <h4>Quản lý sản phẩm</h4>
+                        <p>Giao diện dễ sử dụng để quản lý kho sản phẩm của bạn với danh mục và giá cả</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h4>Hệ thống các danh mục</h4>
+                        <p>Sắp xếp sản phẩm một cách hiệu quả với hệ thống quản lý danh mục linh hoạt của chúng tôi</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h4>Truy cập an toàn</h4>
+                        <p>Xác thực dựa trên vai trò đảm bảo dữ liệu của bạn được an toàn và chỉ những người dùng được ủy quyền mới có thể truy cập</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/notification-bell.js"></script>
+    <script src="assets/js/chat-loader.js"></script>
+    <script>
+    // Load footer
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer-placeholder').innerHTML = html;
+                // Gọi hàm điều chỉnh link sau khi load footer
+                if (typeof adjustFooterLinks === 'function') {
+                    adjustFooterLinks();
+                }
+            });
+    </script>
+    <script src="assets/js/footer.js"></script>
+    <script>
+        const API_URL = 'http://localhost:8080/api';
+
+        function getUserRole() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    return payload.scope || 'USER';
+                } catch (error) {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        function getUsername() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    return payload.sub;
+                } catch (error) {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        async function fetchUserInfo() {
+            const token = localStorage.getItem('token');
+            if (!token) return null;
+
+            try {
+                const response = await fetch(`${API_URL}/users/myinfo`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const apiResponse = await response.json();
+                    console.log('API Response:', apiResponse);
+                    return apiResponse.result;
+                }
+                return null;
+            } catch (error) {
+                console.error('Error fetching user info:', error);
+                return null;
+            }
+        }
+
+        async function updateNavbar() {
+            const token = localStorage.getItem('token');
+            const role = getUserRole();
+            const username = getUsername();
+
+            console.log('Token exists:', !!token);
+            console.log('User role:', role);
+            console.log('Username:', username);
+
+            const heroButtons = document.getElementById('hero-buttons');
+            const quickActionsList = document.getElementById('quick-actions-list');
+
+            if (token && role) {
+                document.getElementById('guest-menu').style.display = 'none';
+                document.getElementById('guest-register').style.display = 'none';
+                document.getElementById('user-menu').style.display = 'block';
+                
+                document.getElementById('auth-status').textContent = 'Đã đăng nhập';
+                document.getElementById('auth-status').style.color = '#10b981';
+
+                const displayName = role === 'ADMIN' ? 'ADMIN' : username.toUpperCase();
+                document.getElementById('display-name').textContent = displayName;
+
+                if (role === 'ADMIN') {
+                    document.getElementById('admin-chat-menu').style.display = 'block';
+                    document.getElementById('admin-dashboard-menu').style.display = 'block';
+                    document.getElementById('admin-menu').style.display = 'block';
+                    document.getElementById('admin-products-menu').style.display = 'block';
+                    document.getElementById('admin-order-menu').style.display = 'block';
+                    document.getElementById('product-menu').style.display = 'none';
+                    document.getElementById('order-menu').style.display = 'none';
+                } else {
+                    document.getElementById('product-menu').style.display = 'block';
+                    document.getElementById('order-menu').style.display = 'block';
+
+                    heroButtons.innerHTML = `
+                    <a href="pages/products.html" class="btn btn-hero btn-hero-primary">
+                        <i class="fas fa-shopping-bag mr-2"></i> Mua sắm ngay
+                    </a>
+                `;
+                }
+
+            } else {
+                document.getElementById('auth-status').textContent = 'Chưa đăng nhập';
+                document.getElementById('auth-status').style.color = '#ef4444';
+                document.getElementById('guest-menu').style.display = 'block';
+                document.getElementById('guest-register').style.display = 'block';
+                document.getElementById('user-menu').style.display = 'none';
+
+                heroButtons.innerHTML = `
+                    <a href="pages/login.html" class="btn btn-hero btn-hero-primary">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Đăng nhập ngay
+                    </a>
+                    <a href="pages/register.html" class="btn btn-hero btn-hero-outline">
+                        <i class="fas fa-user-plus mr-2"></i> Tạo tài khoản
+                    </a>
+                `;
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            notify.success('Đăng xuất thành công', 1000);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000)
+        }
+
+        updateNavbar();
+    </script>
+</body>
+</html>

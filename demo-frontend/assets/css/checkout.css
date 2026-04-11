@@ -1,0 +1,47 @@
+.address-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .address-card:hover {
+            border-color: #716b46;
+            box-shadow: 0 4px 12px rgba(113, 107, 70, 0.2);
+        }
+        .address-card.selected {
+            border-color: #716b46;
+            background-color: rgba(113, 107, 70, 0.05);
+        }
+        .address-card .fa-check-circle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #716b46;
+        }
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            gap: 15px;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .order-item-info {
+            flex: 1;
+        }
+        #Shipprice {
+            font-size:small;
+            font-style: italic;
+        }

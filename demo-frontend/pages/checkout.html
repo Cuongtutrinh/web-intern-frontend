@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/checkout.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">ShopApp</a>
+            <ul class="navbar-nav mr-auto">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-home"></i> Trang chủ
+                </a>
+                <a class="nav-link" href="products.html">
+                    <i class="fas fa-store"></i> Sản phẩm
+                </a>
+            </ul>
+            <div class="d-flex align-items-center mr-auto">
+                <span style="display:none;">Chào mừng, <span id="username"></span></span>
+                <li class="nav" id="logout-menu">
+                    <a class="nav-link btn-out" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="mb-4"><i class="fas fa-credit-card"></i> Thanh toán</h2>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> Địa chỉ giao hàng</h5>
+                        <a href="account-info.html" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus"></i> Thêm địa chỉ
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div id="addressSelectContainer">
+                            <div class="text-center text-muted py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Đang tải...</span>
+                                </div>
+                                <p class="mt-2">Đang tải địa chỉ giao hàng...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-shopping-bag"></i> Sản phẩm trong giỏ hàng</h5>
+                    </div>
+                    <div class="card-body p-0" id="orderItems">
+                        <div class="text-center text-muted py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Đang tải...</span>
+                            </div>
+                            <p class="mt-2">Đang tải sản phẩm trong giỏ hàng...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 20px;">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-file-invoice-dollar"></i> Đơn hàng của bạn</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng sản phẩm:</span>
+                            <strong id="summaryTotalItems">0</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h6>Giá sản phẩm:</h6>
+                            <h5 class="text-danger mb-0" id="summaryTotalPrice">0 VND</h5>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h6>Phí vận chuyển:</h6>
+                            <h3 id="Shipprice">+ 15.000₫</h3>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h6>Tổng tiền:</h6>
+                            <h5 class="text-danger mb-0" id="TotalPrice">0 VND</h5>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ghi chú (Tùy chọn):</label>
+                            <textarea class="form-control" id="orderNote" rows="3" placeholder="Enter delivery notes..."></textarea>
+                        </div>
+                        <button class="btn btn-primary w-100" id="btnPlaceOrder" onclick="placeOrder()">
+                            <i class="fas fa-check-circle"></i> Đặt hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/notification.js"></script>
+    <script src="../assets/js/checkout.js"></script>
+    <script src="../assets/js/chat-loader.js"></script>
+    <script>
+    // Load footer
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer-placeholder').innerHTML = html;
+                // Gọi hàm điều chỉnh link sau khi load footer
+                if (typeof adjustFooterLinks === 'function') {
+                    adjustFooterLinks();
+                }
+            });
+    </script>
+    <script src="../assets/js/footer.js"></script>
+</body>
+</html>

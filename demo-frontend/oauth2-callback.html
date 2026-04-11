@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Success</title>
+    <link rel="stylesheet" href="./assets/css/oauth2.css">
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <h3>Logging you in...</h3>
+    </div>
+
+    <script>
+        const API_BASE_URL_OAuth2 = 'http://localhost:8080';
+        
+        window.onload = async function() {
+            console.log('OAuth2 callback page loaded');
+            const urlParams = new URLSearchParams(window.location.search);
+            const email = urlParams.get('email');
+            
+            console.log('Email from URL:', email);
+
+            if (email) {
+                try {
+                    const response = await fetch(`${API_BASE_URL_OAuth2}/auth/oauth2/success?email=${encodeURIComponent(email)}`);
+                    const data = await response.json();
+                    
+                    console.log('Response from backend:', data);
+
+                    if (data.result && data.result.token) {
+                        localStorage.setItem('token', data.result.token);
+                        localStorage.setItem('username', email);
+                        
+                        console.log('Token saved successfully');
+                        console.log('Redirecting to index.html...');
+                        
+                        setTimeout(() => {
+                            window.location.href = './pages/products.html';
+                        }, 1000);
+                    } else {
+                        throw new Error('No token received');
+                    }
+                } catch (error) {
+                    console.error('OAuth2 login failed:', error);
+                    notify.error('Login failed: ' + error.message, 1000);
+                    setTimeout(() => {
+                        window.location.href = './pages/login.html';
+                    }, 1000)
+                }
+            } else {
+                console.error('No email parameter in URL');
+                notify.error('Invalid OAuth2 callback - no email provided', 1000);
+                setTimeout(() => {
+                        window.location.href = './pages/login.html';
+                    }, 1000)
+            }
+        };
+    </script>
+</body>
+</html>

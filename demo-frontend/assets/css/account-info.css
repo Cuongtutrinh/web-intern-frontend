@@ -1,0 +1,213 @@
+\demo-frontend\demo-frontend\assets\css\account-info.css */
+
+body {
+    background: linear-gradient(135deg, #c1c7de 0%, #83788e 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #676b7b !important;
+    font-size: 1.5rem;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+.nav-link {
+    font-weight: bolder;
+}
+
+.account-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.account-header {
+    background: linear-gradient(135deg, #7485ca 0%, #3d3b3f 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.account-header i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.account-header h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.account-header p {
+    margin: 10px 0 0 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.account-body {
+    padding: 40px;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 60px 20px;
+    color: #667eea;
+}
+
+.loading-spinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+.account-content {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.info-group {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.info-group:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.info-group label {
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.info-group label i {
+    margin-right: 8px;
+    width: 20px;
+    text-align: center;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.info-value .badge {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+}
+
+.btn-address {
+    margin-top: 15px;
+    margin-left: 369px;
+    font-style:italic;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.button-group .btn {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.button-group .btn-primary {
+    background: linear-gradient(135deg, #4e5987 0%, #574865 100%);
+    border: none;
+}
+
+.button-group .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.button-group .btn-outline-secondary {
+    border: 2px solid #6c757d;
+}
+
+.button-group .btn-outline-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.error-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: #dc3545;
+}
+
+.error-message i {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.error-message h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.error-message p {
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .account-header {
+        padding: 30px 20px;
+    }
+
+    .account-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .account-body {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
