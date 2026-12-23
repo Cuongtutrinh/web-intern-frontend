@@ -199,16 +199,11 @@ async function cancelOrder() {
     
     try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`${API_BASE_URL}/api/orders/admin/${orderCode}/status`, {
+        const response = await fetch(`${API_BASE_URL}/api/orders/${orderCode}/cancel?reason=${encodeURIComponent('Đã hủy bởi user')}`, {
             method: 'PUT',
             headers: {
-                'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                status: 'CANCELLED',
-                cancelReason: 'Đã hủy bởi user'
-            })
+            }
         });
 
         const data = await response.json();
